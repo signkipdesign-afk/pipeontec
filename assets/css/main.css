@@ -345,6 +345,16 @@ img { max-width: 100%; display: block; }
 .pt-blog-prose table th { background: var(--pt-navy); color: var(--pt-gold); padding: 10px 14px; text-align: left; }
 .pt-blog-prose table td { padding: 10px 14px; border-bottom: 1px solid var(--pt-border); }
 
+/* Clean styling for imported ElementsKit FAQ Accordions in Blog Posts */
+.pt-blog-prose .elementskit-accordion { display: grid; gap: 12px; margin: 1.5rem 0; }
+.pt-blog-prose .elementskit-card { background: var(--pt-slate); border: 1px solid var(--pt-border); border-radius: 12px; overflow: hidden; }
+.pt-blog-prose .elementskit-card-header { margin: 0; }
+.pt-blog-prose .ekit-accordion--toggler { display: flex; justify-content: space-between; align-items: center; padding: 15px 18px; background: var(--pt-navy); color: var(--pt-white) !important; text-decoration: none !important; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 0.96rem; cursor: pointer; }
+.pt-blog-prose .ekit-accordion--toggler::after { content: '+'; color: var(--pt-gold); font-size: 1.25rem; font-weight: 400; margin-left: 12px; }
+.pt-blog-prose .elementskit-card.is-collapsed .ekit-accordion--content { display: none; }
+.pt-blog-prose .elementskit-card-body { padding: 16px 18px; background: var(--pt-white); color: #334155; font-size: 0.94rem; border-top: 1px solid var(--pt-border); }
+.pt-blog-prose .elementskit-card-body p:last-child { margin-bottom: 0; }
+
 .pt-article-author-box { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--pt-border); display: flex; align-items: center; gap: 16px; }
 .pt-author-avatar { width: 48px; height: 48px; border-radius: 12px; background: var(--pt-navy); color: var(--pt-gold); display: flex; align-items: center; justify-content: center; font-weight: 800; font-family: 'Plus Jakarta Sans', sans-serif; flex-shrink: 0; }
 .pt-article-author-box p { margin: 4px 0 0; font-size: 0.86rem; color: var(--pt-muted); }

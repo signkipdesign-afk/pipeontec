@@ -105,6 +105,21 @@ function pt_icon( string $name, string $class = 'pt-icon' ): string {
     return $icons[ $name ] ?? $icons['wrench'];
 }
 
+function pt_clean_blog_html( string $html ): string {
+    // 1. Remove embedded contact forms & "Don't hesitate to contact us" headings
+    $html = preg_replace( '#<h[1-6][^>]*>[^<]*Don.{0,12}t hesitate to contact us[^<]*</h[1-6]>#i', '', $html );
+    $html = preg_replace( '#<form\b[\s\S]*?</form>#i', '', $html );
+
+    // 2. Remove Elementor / ElementsKit decorative black SVG shapes & empty icon groups
+    $html = preg_replace( '#<svg[^>]*class=["\'][^"\']*svg-shape[^"\']*["\'][^>]*>[\s\S]*?</svg>#i', '', $html );
+    $html = preg_replace( '#<div[^>]*class=["\'][^"\']*ekit_accordion_icon_group[^"\']*["\'][^>]*>[\s\S]*?</div>\s*</div>#i', '', $html );
+
+    // 3. Remove empty "Read More »" links at the top of imported blocks
+    $html = preg_replace( '#<a[^>]*>\s*Read More\s*(?:»|&raquo;)?\s*</a>#i', '', $html );
+
+    return trim( $html );
+}
+
 function pt_render_inquiry_form( string $source = 'Quick Enquiry', bool $show_company = false, string $title = 'Quick Enquiry' ): void {
     ?>
     <div class="pt-form-card">

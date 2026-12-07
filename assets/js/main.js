@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 3. FAQ Accordion
+    // 3. FAQ Accordion (Native + Imported ElementsKit Blog FAQs)
     document.querySelectorAll('.pt-faq-q').forEach(btn => {
         btn.addEventListener('click', () => {
             const item = btn.closest('.pt-faq-item');
@@ -61,6 +61,14 @@ document.addEventListener('DOMContentLoaded', () => {
             item.classList.toggle('is-open', !isOpen);
             btn.setAttribute('aria-expanded', String(!isOpen));
             answer.hidden = isOpen;
+        });
+    });
+
+    document.querySelectorAll('.pt-blog-prose .ekit-accordion--toggler').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const card = link.closest('.elementskit-card');
+            if (card) card.classList.toggle('is-collapsed');
         });
     });
 

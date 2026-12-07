@@ -55,7 +55,7 @@ require __DIR__ . '/includes/header.php';
             <?php endif; ?>
 
             <div class="pt-prose pt-blog-prose">
-                <?php echo $post['content']; ?>
+                <?php echo pt_clean_blog_html( $post['content'] ); ?>
             </div>
 
             <div class="pt-article-author-box">
