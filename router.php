@@ -40,6 +40,11 @@ if ( $trimmed === '' ) {
     return true;
 }
 
+if ( $trimmed === 'sitemap.xml' ) {
+    require __DIR__ . '/sitemap.php';
+    return true;
+}
+
 if ( $trimmed === 'about-us' ) {
     require __DIR__ . '/about.php';
     return true;

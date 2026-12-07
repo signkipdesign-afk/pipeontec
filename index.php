@@ -9,6 +9,20 @@ $homeServices = array_slice( pt_get_services(), 0, 6 );
 $latestPosts = $pdo->query( "SELECT slug, title, category, excerpt, content, image_url FROM blog_posts WHERE status = 'published' ORDER BY published_at DESC, id DESC LIMIT 3" )->fetchAll();
 $faqs        = $pdo->query( 'SELECT question, answer FROM faqs ORDER BY sort_order ASC, id ASC LIMIT 10' )->fetchAll();
 
+$faqEntities = [];
+foreach ( $faqs as $fq ) {
+    $faqEntities[] = [
+        '@type' => 'Question',
+        'name'  => $fq['question'],
+        'acceptedAnswer' => [ '@type' => 'Answer', 'text' => $fq['answer'] ],
+    ];
+}
+$pageSchema = [
+    '@context'   => 'https://schema.org',
+    '@type'      => 'FAQPage',
+    'mainEntity' => $faqEntities,
+];
+
 require __DIR__ . '/includes/header.php';
 ?>
 

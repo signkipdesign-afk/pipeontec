@@ -12,8 +12,22 @@ if ( ! $post ) {
     exit;
 }
 
-$pageTitle = $post['title'] . ' — PIPEONTEC Blog';
-$activeNav = 'blog';
+$pageTitle  = $post['title'] . ' — PIPEONTEC Blog';
+$pageDesc   = $post['excerpt'] ?: pt_excerpt( $post['content'], 25 );
+$ogImage    = $post['image_url'] ?: '/assets/img/hero-plant.jpg';
+$ogType     = 'article';
+$activeNav  = 'blog';
+$pageSchema = [
+    '@context'      => 'https://schema.org',
+    '@type'         => 'BlogPosting',
+    'headline'      => $post['title'],
+    'description'   => $pageDesc,
+    'image'         => $ogImage,
+    'datePublished' => date( 'c', strtotime( $post['published_at'] ) ),
+    'dateModified'  => date( 'c', strtotime( $post['updated_at'] ?: $post['published_at'] ) ),
+    'author'        => [ '@type' => 'Person', 'name' => $post['author'] ],
+    'publisher'     => [ '@type' => 'Organization', 'name' => 'PIPEONTEC Specialty Services' ],
+];
 $relStmt = $pdo->prepare( "SELECT slug, title, category, image_url FROM blog_posts WHERE slug != ? AND status = 'published' ORDER BY published_at DESC LIMIT 3" );
 $relStmt->execute( [ $slug ] );
 $related = $relStmt->fetchAll();

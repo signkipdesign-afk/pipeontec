@@ -1,7 +1,36 @@
 <?php
-$pageTitle = $pageTitle ?? 'PIPEONTEC — Pipeline Intervention & Integrity Solutions';
-$pageDesc  = $pageDesc ?? 'At PIPEONTEC, we minimize downtime and strengthen pipeline integrity across the Middle East, Caspian, and Africa.';
-$activeNav = $activeNav ?? '';
+$pageTitle  = $pageTitle ?? 'PIPEONTEC — Pipeline Intervention & Integrity Solutions';
+$pageDesc   = $pageDesc ?? 'At PIPEONTEC, we minimize downtime and strengthen pipeline integrity across the Middle East, Caspian, and Africa. Hot tapping, pipe freezing, leak sealing & machining.';
+$activeNav  = $activeNav ?? '';
+$ogType     = $ogType ?? 'website';
+$scheme     = ( ! empty( $_SERVER['HTTPS'] ) && $_SERVER['HTTPS'] !== 'off' ) ? 'https' : 'http';
+$baseUrl    = $scheme . '://' . ( $_SERVER['HTTP_HOST'] ?? 'pipeontec.com' );
+$reqPath    = parse_url( $_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH ) ?: '/';
+$canonical  = $canonicalUrl ?? ( $baseUrl . ( $reqPath === '/' ? '/' : rtrim( $reqPath, '/' ) ) );
+$ogImage    = $ogImage ?? ( $baseUrl . '/assets/img/hero-plant.jpg' );
+if ( str_starts_with( $ogImage, '/' ) ) {
+    $ogImage = $baseUrl . $ogImage;
+}
+
+$orgSchema = [
+    '@context'    => 'https://schema.org',
+    '@type'       => 'EngineeringService',
+    'name'        => 'PIPEONTEC Specialty Services',
+    'url'         => $baseUrl,
+    'logo'        => $baseUrl . '/assets/img/pipeontec-logo.png',
+    'image'       => $baseUrl . '/assets/img/hero-plant.jpg',
+    'telephone'   => pt_setting( 'phone_primary' ),
+    'email'       => pt_setting( 'email' ),
+    'address'     => [
+        '@type'           => 'PostalAddress',
+        'streetAddress'   => pt_setting( 'address' ),
+        'addressLocality' => 'Dubai',
+        'addressCountry'  => 'AE',
+    ],
+    'areaServed'  => [ 'Middle East', 'UAE', 'Saudi Arabia', 'Oman', 'Qatar', 'Kuwait', 'Caspian', 'Africa' ],
+    'sameAs'      => array_values( array_filter( [ pt_setting( 'linkedin_url' ), pt_setting( 'instagram_url' ), pt_setting( 'facebook_url' ) ] ) ),
+];
+
 $pdo = pt_db();
 $navServices = pt_get_services();
 $navCats     = $pdo->query( "SELECT slug, name FROM product_categories ORDER BY sort_order ASC, id ASC" )->fetchAll();
@@ -13,6 +42,29 @@ $navCats     = $pdo->query( "SELECT slug, name FROM product_categories ORDER BY 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo pt_e( $pageTitle ); ?></title>
     <meta name="description" content="<?php echo pt_e( $pageDesc ); ?>">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="<?php echo pt_e( $canonical ); ?>">
+
+    <!-- Open Graph -->
+    <meta property="og:locale" content="en_US">
+    <meta property="og:type" content="<?php echo pt_e( $ogType ); ?>">
+    <meta property="og:title" content="<?php echo pt_e( $pageTitle ); ?>">
+    <meta property="og:description" content="<?php echo pt_e( $pageDesc ); ?>">
+    <meta property="og:url" content="<?php echo pt_e( $canonical ); ?>">
+    <meta property="og:site_name" content="PIPEONTEC">
+    <meta property="og:image" content="<?php echo pt_e( $ogImage ); ?>">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?php echo pt_e( $pageTitle ); ?>">
+    <meta name="twitter:description" content="<?php echo pt_e( $pageDesc ); ?>">
+    <meta name="twitter:image" content="<?php echo pt_e( $ogImage ); ?>">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json"><?php echo json_encode( $orgSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ); ?></script>
+    <?php if ( ! empty( $pageSchema ) ) : ?>
+        <script type="application/ld+json"><?php echo json_encode( $pageSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ); ?></script>
+    <?php endif; ?>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">

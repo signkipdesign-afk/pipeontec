@@ -12,8 +12,18 @@ if ( ! $prod ) {
     exit;
 }
 
-$pageTitle = $prod['title'] . ' — PIPEONTEC Products';
-$activeNav = 'products';
+$pageTitle  = $prod['title'] . ' — PIPEONTEC Products';
+$pageDesc   = $prod['summary'] ?: ( $prod['title'] . ' supplied by PIPEONTEC Specialty Services in Dubai, UAE.' );
+$ogImage    = $prod['image_url'] ?: '/assets/img/hero-plant.jpg';
+$activeNav  = 'products';
+$pageSchema = [
+    '@context'    => 'https://schema.org',
+    '@type'       => 'Product',
+    'name'        => $prod['title'],
+    'description' => $pageDesc,
+    'image'       => $ogImage,
+    'brand'       => [ '@type' => 'Brand', 'name' => 'PIPEONTEC' ],
+];
 require __DIR__ . '/includes/header.php';
 ?>
 

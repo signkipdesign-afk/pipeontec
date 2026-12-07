@@ -10,8 +10,18 @@ if ( ! $currentService ) {
     exit;
 }
 
-$pageTitle = $currentService['title'] . ' — PIPEONTEC Services';
-$activeNav = 'services';
+$pageTitle  = $currentService['title'] . ' — PIPEONTEC Services';
+$pageDesc   = $currentService['summary'];
+$ogImage    = $currentService['image_url'] ?: '/assets/img/hero-plant.jpg';
+$activeNav  = 'services';
+$pageSchema = [
+    '@context'    => 'https://schema.org',
+    '@type'       => 'Service',
+    'name'        => $currentService['title'],
+    'description' => $currentService['summary'],
+    'provider'    => [ '@type' => 'Organization', 'name' => 'PIPEONTEC Specialty Services' ],
+    'areaServed'  => [ 'Middle East', 'UAE', 'Caspian', 'Africa' ],
+];
 $otherServices = array_slice( array_filter( $allServices, fn( $s ) => $s['slug'] !== $slug ), 0, 6 );
 
 require __DIR__ . '/includes/header.php';
