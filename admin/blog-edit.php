@@ -92,13 +92,39 @@ if ( $_SERVER['REQUEST_METHOD'] === 'POST' ) {
             <textarea name="excerpt" rows="2"><?php echo pt_e( $post['excerpt'] ); ?></textarea>
         </div>
         <div class="adm-field">
-            <label>Article Content (HTML or plain text) *</label>
-            <textarea name="content" rows="12" required><?php echo pt_e( $post['content'] ); ?></textarea>
+            <label>Article Content (Word-Style Rich Text Editor) *</label>
+            <div class="adm-word-sheet">
+                <textarea id="pt-word-editor" name="content" rows="14"><?php echo pt_e( $post['content'] ); ?></textarea>
+            </div>
+            <small style="color:#64748B;display:block;margin-top:6px;">Write directly or paste from Microsoft Word / Google Docs — headings, lists, bold, links, and tables are preserved automatically.</small>
         </div>
         <div>
-            <button type="submit" class="adm-btn adm-btn-gold">Save Blog Post</button>
+            <button type="submit" class="adm-btn adm-btn-gold">Save &amp; Publish Blog Post</button>
         </div>
     </form>
 </div>
+
+<style>
+    .adm-word-sheet { background:#fff; border-radius:10px; overflow:hidden; }
+    .ck-editor__editable_inline { min-height: 420px; padding: 20px 28px !important; font-size: 1rem; line-height: 1.75; color: #1E293B; }
+    .ck.ck-toolbar { border-color: #CBD5E1 !important; background: #F8FAFC !important; border-top-left-radius: 8px !important; border-top-right-radius: 8px !important; }
+    .ck.ck-editor__main > .ck-editor__editable { border-color: #CBD5E1 !important; border-bottom-left-radius: 8px !important; border-bottom-right-radius: 8px !important; }
+</style>
+<script src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const el = document.getElementById('pt-word-editor');
+    if (el && window.ClassicEditor) {
+        ClassicEditor.create(el, {
+            toolbar: [
+                'heading', '|',
+                'bold', 'italic', 'link', '|',
+                'bulletedList', 'numberedList', 'blockQuote', '|',
+                'insertTable', 'undo', 'redo'
+            ]
+        }).catch(err => console.error(err));
+    }
+});
+</script>
 
 <?php pt_admin_footer(); ?>
