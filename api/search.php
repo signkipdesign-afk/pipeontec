@@ -18,10 +18,11 @@ foreach ( $stmtP->fetchAll() as $r ) {
     $results[] = [ 'title' => $r['title'], 'url' => '/product/' . $r['slug'], 'type' => 'Product', 'thumb' => $r['image_url'] ];
 }
 
-$stmtS = $pdo->prepare( "SELECT slug, title, image_url FROM services WHERE status = 'published' AND (title LIKE ? OR summary LIKE ?) LIMIT 3" );
-$stmtS->execute( [ $like, $like ] );
-foreach ( $stmtS->fetchAll() as $r ) {
-    $results[] = [ 'title' => $r['title'], 'url' => '/service/' . $r['slug'], 'type' => 'Service', 'thumb' => $r['image_url'] ];
+foreach ( pt_get_services() as $s ) {
+    if ( stripos( $s['title'], $q ) !== false || stripos( $s['summary'], $q ) !== false ) {
+        $results[] = [ 'title' => $s['title'], 'url' => '/service/' . $s['slug'], 'type' => 'Service', 'thumb' => $s['image_url'] ];
+        if ( count( $results ) >= 7 ) break;
+    }
 }
 
 $stmtB = $pdo->prepare( "SELECT slug, title, image_url FROM blog_posts WHERE status = 'published' AND (title LIKE ? OR excerpt LIKE ?) LIMIT 3" );

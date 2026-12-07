@@ -5,7 +5,7 @@ $activeNav = 'home';
 
 $pdo = pt_db();
 $clients     = $pdo->query( 'SELECT name FROM clients ORDER BY sort_order ASC, id ASC' )->fetchAll();
-$homeServices = $pdo->query( "SELECT slug, title, summary, icon, image_url FROM services WHERE status = 'published' ORDER BY sort_order ASC, id ASC LIMIT 6" )->fetchAll();
+$homeServices = array_slice( pt_get_services(), 0, 6 );
 $latestPosts = $pdo->query( "SELECT slug, title, category, excerpt, content, image_url FROM blog_posts WHERE status = 'published' ORDER BY published_at DESC, id DESC LIMIT 3" )->fetchAll();
 $faqs        = $pdo->query( 'SELECT question, answer FROM faqs ORDER BY sort_order ASC, id ASC LIMIT 10' )->fetchAll();
 

@@ -3,7 +3,7 @@ $pageTitle = $pageTitle ?? 'PIPEONTEC — Pipeline Intervention & Integrity Solu
 $pageDesc  = $pageDesc ?? 'At PIPEONTEC, we minimize downtime and strengthen pipeline integrity across the Middle East, Caspian, and Africa.';
 $activeNav = $activeNav ?? '';
 $pdo = pt_db();
-$navServices = $pdo->query( "SELECT slug, title, icon FROM services WHERE status = 'published' ORDER BY sort_order ASC, id ASC LIMIT 10" )->fetchAll();
+$navServices = pt_get_services();
 $navCats     = $pdo->query( "SELECT slug, name FROM product_categories ORDER BY sort_order ASC, id ASC" )->fetchAll();
 ?>
 <!doctype html>

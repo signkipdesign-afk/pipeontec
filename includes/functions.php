@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/services-data.php';
 
 function pt_e( ?string $str ): string {
     return htmlspecialchars( (string) $str, ENT_QUOTES, 'UTF-8' );

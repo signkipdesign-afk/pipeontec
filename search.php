@@ -6,9 +6,13 @@ $results = [];
 
 if ( $q !== '' ) {
     $like = '%' . $q . '%';
+    foreach ( pt_get_services() as $s ) {
+        if ( stripos( $s['title'], $q ) !== false || stripos( $s['summary'], $q ) !== false ) {
+            $results[] = [ 'title' => $s['title'], 'url' => '/service/' . $s['slug'], 'type' => 'Service', 'img' => $s['image_url'] ];
+        }
+    }
     foreach ( [
         [ 'products', '/product/', 'Product' ],
-        [ 'services', '/service/', 'Service' ],
         [ 'blog_posts', '/blog/', 'Blog' ],
     ] as $tbl ) {
         $st = $pdo->prepare( "SELECT slug, title, image_url FROM {$tbl[0]} WHERE status = 'published' AND title LIKE ? LIMIT 12" );

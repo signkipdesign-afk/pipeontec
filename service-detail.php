@@ -1,10 +1,8 @@
 <?php
 require_once __DIR__ . '/includes/functions.php';
 $slug = $_GET['slug'] ?? '';
-$pdo  = pt_db();
-$stmt = $pdo->prepare( "SELECT * FROM services WHERE slug = ? AND status = 'published'" );
-$stmt->execute( [ $slug ] );
-$srv = $stmt->fetch();
+$allServices = pt_get_services();
+$srv = $allServices[ $slug ] ?? null;
 
 if ( ! $srv ) {
     http_response_code( 404 );
@@ -14,9 +12,7 @@ if ( ! $srv ) {
 
 $pageTitle = $srv['title'] . ' — PIPEONTEC Services';
 $activeNav = 'services';
-$others = $pdo->prepare( "SELECT slug, title FROM services WHERE slug != ? AND status = 'published' ORDER BY sort_order ASC LIMIT 6" );
-$others->execute( [ $slug ] );
-$otherServices = $others->fetchAll();
+$otherServices = array_slice( array_filter( $allServices, fn( $s ) => $s['slug'] !== $slug ), 0, 6 );
 
 require __DIR__ . '/includes/header.php';
 ?>

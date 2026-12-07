@@ -57,7 +57,6 @@ function pt_admin_header( string $title, string $active = 'dashboard' ): void {
     <ul class="adm-nav">
         <li><a href="/admin" class="<?php echo $active === 'dashboard' ? 'is-active' : ''; ?>"><?php echo pt_icon( 'gauge' ); ?> <span>Dashboard</span></a></li>
         <li><a href="/admin/blogs" class="<?php echo $active === 'blogs' ? 'is-active' : ''; ?>"><?php echo pt_icon( 'activity' ); ?> <span>Blog Posts</span></a></li>
-        <li><a href="/admin/services" class="<?php echo $active === 'services' ? 'is-active' : ''; ?>"><?php echo pt_icon( 'wrench' ); ?> <span>Services</span></a></li>
         <li><a href="/admin/products" class="<?php echo $active === 'products' ? 'is-active' : ''; ?>"><?php echo pt_icon( 'cog' ); ?> <span>Products</span></a></li>
         <li><a href="/admin/faqs" class="<?php echo $active === 'faqs' ? 'is-active' : ''; ?>"><?php echo pt_icon( 'shield' ); ?> <span>FAQs &amp; Clients</span></a></li>
         <li><a href="/admin/enquiries" class="<?php echo $active === 'enquiries' ? 'is-active' : ''; ?>"><?php echo pt_icon( 'mail' ); ?> <span>Enquiries Inbox</span></a></li>

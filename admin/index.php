@@ -6,7 +6,6 @@ pt_admin_header( 'Dashboard', 'dashboard' );
 $pdo = pt_db();
 $counts = [
     'Blog Posts' => $pdo->query( 'SELECT COUNT(*) FROM blog_posts' )->fetchColumn(),
-    'Services'   => $pdo->query( 'SELECT COUNT(*) FROM services' )->fetchColumn(),
     'Products'   => $pdo->query( 'SELECT COUNT(*) FROM products' )->fetchColumn(),
     'FAQs'       => $pdo->query( 'SELECT COUNT(*) FROM faqs' )->fetchColumn(),
     'Enquiries'  => $pdo->query( 'SELECT COUNT(*) FROM enquiries' )->fetchColumn(),

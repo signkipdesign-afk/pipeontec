@@ -1,6 +1,6 @@
 <?php
 $pdo = pt_db();
-$footerServices = $pdo->query( "SELECT slug, title FROM services WHERE status = 'published' ORDER BY sort_order ASC, id ASC LIMIT 6" )->fetchAll();
+$footerServices = array_slice( pt_get_services(), 0, 6 );
 $footerCats     = $pdo->query( "SELECT slug, name FROM product_categories ORDER BY sort_order ASC, id ASC LIMIT 6" )->fetchAll();
 ?>
 </main>
